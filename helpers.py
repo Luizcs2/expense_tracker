@@ -1,16 +1,28 @@
 import csv
 import os
 # reads back the saved data into program
+
+
+def get_file():
+    while True:
+        filepath = input("File?\n ")
+        expenses = load(filepath)
+        if expenses is not None:  # file exists or user created a new one
+            return filepath, expenses
+        print("Please try entering a valid file path.\n")
+
+
 def load(file):
     exp = []
     if not os.path.exists(file):
-        print(f"file : '{file}' cant find the file")
-        answer = input("Do do you want to make a new empty one? (yes/no) ")
+        print(f"file : '{file}' cant find the file\n")
+        answer = input("Do do you want to make a new empty one? (yes/no)\n")
 
         if answer.lower() in ('yes','ye','yep'):
             with open(file, "w", newline="") as csvfile:
                 pass
             return exp
+
         elif answer.lower() in ('no','nope','n'):
             print("Sure try entering a new filepath")
         return None
@@ -22,7 +34,8 @@ def load(file):
             exp.append(row)
 
     if len(exp) == 0:
-                 print("the expense file is empty, try filling it with some date")
+            print("\n The file is empty \n")
+
     return exp
 
 
@@ -41,37 +54,68 @@ def save(file, expenses):
 
 # collects info (amount, category, description) adds to memory
 def add_expense(file,expenses):
-    amount = float(input("How much did you spend ?"))
-    cat = input("Was it food , transport etc").lower()
-    desc = input("Give a description of your expense").lower()
-    date = input("Enter the day you bought the item")
+    while True:
+        try:
+            amount = float(input("How much did you spend?\n"))
+            break
+        except ValueError:
+            print("invalid choice try again.\n")
+
+
+    while True:
+        try:
+            cat = input("Was it food , transport etc: \n").lower().strip()
+            if cat.isalpha():
+                break
+        except ValueError:
+            print("invalid choice try again\n ")
+
+    while True:
+        try:
+            desc = input("Give a description of your expense\n ").lower().strip()
+            if len(desc) > 0 :
+                break
+        except ValueError:
+            print("Description cannot be empty.\n ")
+
+    while True:
+            date = input("Enter the day you bought the item (YYYY-MM-DD)\n ").strip()
+            try:
+                year , month , date = map(int, date.split("-"))
+                break
+            except ValueError:
+                print("Invalid date format. Use YYYY-MM-DD.\n ")
     new = []
 
     new.extend([amount,cat,desc,date])
 
     save(file,[new])
+    print("Expense added!\n")
 
 
 # dispplays every expense in a clean list
-def view_expense(expenses):
+def view_expense(filepath,expenses):
     if len(expenses) == 0:
-        raise Exception ("Theres nothing down in your tracker try adding some")
+        return
 
     print(f"{'No.':>3} | {'Amount':>8} | {'Category':<12} | {'Description':<25} | {'Date':<10}")
     print('-' * 70)
 
     for i , row in enumerate(expenses , 1):
-        amount, category, description, date = row
-        print(f"{i:>1}. {amount:>8} | {category:<12} | {description:<25} | {date:<10}")
+            amount, category, description, date = row
+            print(f"{i:>1}. {amount:>8} | {category:<12} | {description:<25} | {date:<10}\n")
 
 
 # calculates totals by category
 def summary(expenses):
+    if len(expenses) == 0:
+        return
 
-    sum = 0
+    total = 0
     for row in expenses:
-        if row[0].lower() == 'amount':
+        try:
+            total += float(row[0])
+        except ValueError:
             continue
-        amount = float(row[0])
-        sum += amount
-    print(sum)
+
+    print(f"Total spent: {total:.2f}\n")
