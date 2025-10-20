@@ -2,9 +2,13 @@ from helpers import *
 
 def main():
 
-    expenses = load("test.csv")
+    expenses = load("expenses.csv")
 
-    add_expense(expenses, "test.csv")
+    # add_expense(expenses, "test.csv")
+
+    view_expense(expenses)
+    summary(expenses)
+
 
 
 main()
