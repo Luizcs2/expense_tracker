@@ -2,10 +2,9 @@ import csv
 import os
 # reads back the saved data into program
 
-
 def get_file():
     while True:
-        filepath = input("File?\n ")
+        filepath = input("\nFile?\n").lower().strip()
         expenses = load(filepath)
         if expenses is not None:  # file exists or user created a new one
             return filepath, expenses
@@ -37,8 +36,6 @@ def load(file):
             print("\n The file is empty \n")
 
     return exp
-
-
 
 # writes expenses to file
 def save(file, expenses):
