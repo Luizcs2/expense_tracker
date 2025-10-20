@@ -1,14 +1,38 @@
-def add_expense():
-    pass
+import csv
+import os
+# reads back the saved data into program
+def load(file):
+    exp = []
 
-def view_expense():
-    pass
+    if not os.path.exists(file):
+        print(f"file : '{file}' not found starting with empty list instead")
+        return exp
 
-def summary():
-    pass
+    with open(file , "r") as csvfile:
+        reader = csv.reader(csvfile)
+        for row in reader:
+            exp.append(row)
 
+
+    if len(exp) == 0:
+                 print("the expense file is empty, try filling it with some date")
+
+    return exp
+
+
+
+# writes expenses to file
 def save():
     pass
 
-def load():
+# collects info (amount, category, description) adds to memory
+def add_expense():
+    pass
+
+# dispplays every expense in a clean list
+def view_expense():
+    pass
+
+# calculates totals by category
+def summary():
     pass
